@@ -1,8 +1,8 @@
 {
-  "last_scan": "2026-12-01T23:14:53Z",
-  "symbols": 79,
+  "last_scan": "2026-12-02T01:11:51Z",
+  "symbols": 77,
   "signals": 0,
-  "blocked": 0,
+  "blocked": 1,
   "regime": -1,
-  "breadth": 0.152
+  "breadth": 0.143
 }
