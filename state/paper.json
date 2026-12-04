@@ -1,5 +1,22 @@
 {
-  "open": [],
+  "open": [
+    {
+      "id": "SOONUSDT@2026-12-04 04:00",
+      "symbol": "SOONUSDT",
+      "side": -1,
+      "entry": 0.2408,
+      "stop_pct": 9.47689346590612,
+      "target_pct": 28.430680397718355,
+      "opened": "2026-12-04 04:00",
+      "opened_at": "2026-12-04 08:00",
+      "recipients": {
+        "6090974409": {
+          "message_id": 76,
+          "risk_usd": 97.98
+        }
+      }
+    }
+  ],
   "closed": [
     {
       "id": "LABUSDT@2026-11-05 20:00",
