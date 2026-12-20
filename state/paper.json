@@ -1,5 +1,22 @@
 {
-  "open": [],
+  "open": [
+    {
+      "id": "ONDOUSDT@2026-12-20 12:00",
+      "symbol": "ONDOUSDT",
+      "side": -1,
+      "entry": 0.2035,
+      "stop_pct": 7.467218450181059,
+      "target_pct": 22.401655350543177,
+      "opened": "2026-12-20 12:00",
+      "opened_at": "2026-12-20 19:31",
+      "recipients": {
+        "6090974409": {
+          "message_id": 80,
+          "risk_usd": 97.98
+        }
+      }
+    }
+  ],
   "closed": [
     {
       "id": "LABUSDT@2026-11-05 20:00",
