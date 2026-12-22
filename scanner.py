@@ -65,6 +65,24 @@ STATE_FILE = os.path.join(STATE_DIR, "last_signals.json")
 REGIME_INTERVAL = "4h"
 REGIME_DAYS = 200
 
+# Tag put on every message that goes to the public channel, so readers can tell
+# crypto signals apart from forex signals posted by the other bot.
+CRYPTO_TAG = "#کریپتو"
+
+
+def channel_ids() -> list[str]:
+    """Channel destinations that get a tagged copy of every crypto signal.
+
+    Read from TELEGRAM_CHANNEL_ID (comma separated, e.g. "-1001234567890").
+    Empty means the old behaviour: signals only go to registered users.
+    """
+    if not os.environ.get("TELEGRAM_CHANNEL_ID"):
+        from notify import load_env_file
+
+        load_env_file()
+    raw = os.environ.get("TELEGRAM_CHANNEL_ID", "")
+    return [part.strip() for part in raw.split(",") if part.strip()]
+
 SIGNAL_KEYBOARD = {
     "inline_keyboard": [
         [
@@ -209,8 +227,9 @@ def committee_block(plan: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
-def format_message(plan: dict, user: dict | None = None) -> str:
+def format_message(plan: dict, user: dict | None = None, tag: str | None = None) -> str:
     arrow = "🟢 خرید (لانگ)" if plan["side"] > 0 else "🔴 فروش (شورت)"
+    prefix = f"{tag} " if tag else ""
 
     volume = plan.get("volume_usd")
     if volume is None:
@@ -228,7 +247,7 @@ def format_message(plan: dict, user: dict | None = None) -> str:
         thin += "⚠️ این ستاپ از کندل قبلی است — اسکن دیر رسید\n"
 
     return (
-        f"🔔 <b>سیگنال {plan['symbol']}</b>\n"
+        f"{prefix}🔔 <b>سیگنال {plan['symbol']}</b>\n"
         "───────────────\n"
         f"<b>جهت:</b> {arrow}\n"
         f"<b>قیمت ورود:</b> {plan['price']:,.6f}\n"
@@ -247,7 +266,8 @@ def format_message(plan: dict, user: dict | None = None) -> str:
     )
 
 
-def closed_message(trade: dict, risk_usd: float | None = None) -> str:
+def closed_message(trade: dict, risk_usd: float | None = None, tag: str | None = None) -> str:
+    prefix = f"{tag} " if tag else ""
     reason = {
         "target": "✅ حد سود خورد",
         "stop": "🛑 حد ضرر خورد",
@@ -265,7 +285,7 @@ def closed_message(trade: dict, risk_usd: float | None = None) -> str:
     r_text = f"{trade['r']:+.2f}R".replace("-", "−")
 
     return (
-        f"{mark} <b>بسته شد — {trade['symbol']}</b> {arrow}\n"
+        f"{prefix}{mark} <b>بسته شد — {trade['symbol']}</b> {arrow}\n"
         "───────────────\n"
         f"<b>نتیجه:</b> {reason}\n"
         f"<b>بازده:</b> {r_text}\n"
@@ -285,6 +305,7 @@ def announce_close(trade: dict, recipients: list, do_send: bool = False) -> int:
     falls back to a plain broadcast.
     """
     anchors = trade.get("recipients") or {}
+    channels = set(channel_ids())
 
     if not do_send:
         print(closed_message(trade).replace("<b>", "").replace("</b>", ""))
@@ -295,11 +316,15 @@ def announce_close(trade: dict, recipients: list, do_send: bool = False) -> int:
         for chat_id, _ in recipients:
             if send(closed_message(trade), chat_id=chat_id):
                 sent += 1
+        for chat_id in channel_ids():
+            if send(closed_message(trade, tag=CRYPTO_TAG), chat_id=chat_id):
+                sent += 1
         return sent
 
     sent = 0
     for chat_id, anchor in anchors.items():
-        text = closed_message(trade, anchor.get("risk_usd"))
+        tag = CRYPTO_TAG if str(chat_id) in channels else None
+        text = closed_message(trade, anchor.get("risk_usd"), tag=tag)
         if send(text, chat_id=chat_id, reply_to=anchor.get("message_id")):
             sent += 1
     return sent
@@ -488,6 +513,16 @@ def main(argv: list[str]) -> int:
                     "message_id": message_id,
                     "risk_usd": round(size["risk_usd"], 2) if size else None,
                 }
+
+            # public channel copies: one generic message with the crypto tag,
+            # anchored too so the close result lands under it
+            for channel_id in channel_ids():
+                message_id = send(
+                    format_message(plan, None, tag=CRYPTO_TAG),
+                    chat_id=channel_id,
+                )
+                if message_id:
+                    anchors[channel_id] = {"message_id": message_id, "risk_usd": None}
 
             delivered = len(anchors)
             if delivered:
