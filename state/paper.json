@@ -1,5 +1,22 @@
 {
-  "open": [],
+  "open": [
+    {
+      "id": "DOTUSDT@2026-12-22 08:00",
+      "symbol": "DOTUSDT",
+      "side": -1,
+      "entry": 0.531,
+      "stop_pct": 6.02180745744557,
+      "target_pct": 18.06542237233671,
+      "opened": "2026-12-22 08:00",
+      "opened_at": "2026-12-22 15:45",
+      "recipients": {
+        "6090974409": {
+          "message_id": 82,
+          "risk_usd": 97.98
+        }
+      }
+    }
+  ],
   "closed": [
     {
       "id": "LABUSDT@2026-11-05 20:00",
