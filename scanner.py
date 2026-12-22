@@ -393,6 +393,7 @@ def main(argv: list[str]) -> int:
     data = users.load()
     recipients = users.subscribers(data)
     print(f"users: {len(data['users'])} registered, {len(recipients)} subscribed")
+    print(f"channel: {len(channel_ids())} destination(s)")
 
     # 1. move the paper book forward before anything else, so a trade that
     #    closed in the last 4 hours is reported in this run
