@@ -273,23 +273,12 @@ python finalists.py         # تست پایداری
 
 ## اگر کرون عقب افتاد
 
-زمان‌بند GitHub رایگان است و همیشه سر وقت اجرا نمی‌کند؛ مخصوصاً روی مخزن تازه،
-ممکن است چند ساعت اول بعضی اجراها را کامل بیندازد. این از کد نیست.
+زمان‌بند GitHub رایگان است و همیشه سر وقت اجرا نمی‌کند؛ روی این حساب عملاً روزی فقط چند اجرا انجام می‌شود. برای همین یک کرون بیرونی رایگان (cron-job.org) تنظیم شده که هر ۳۰ دقیقه (دقیقه‌های ۱۰ و ۴۰ UTC، یعنی ۱۰ و ۴۰ به وقت تهران) فقط درخواست «اجرا شو» به GitHub می‌فرستد:
 
-برای اجرای فوری:
+- Job: `crypto-scan` در cron-job.org
+- URL: `POST https://api.github.com/repos/havij9392-dot/crypto-signal-bot/actions/workflows/scan.yml/dispatches`
+- Headers: `Authorization: Bearer <توکن>`، `Accept: application/vnd.github+json`، `X-GitHub-Api-Version: 2022-11-28`، `Content-Type: application/json`
+- Body: `{"ref":"main"}` → پاسخ موفق `204`
 
-1. برو به تب **Actions**
-2. ورک‌فلوی `scan` یا `bot` را انتخاب کن
-3. دکمه **Run workflow** را بزن
-
-اگر می‌خواهی کاملاً مطمئن باشی، یک سرویس کرون رایگان (مثل cron-job.org) بساز که
-هر ۵ دقیقه این آدرس را صدا بزند:
-
-```
-POST https://api.github.com/repos/havij9392-dot/crypto-signal-bot/actions/workflows/bot.yml/dispatches
-Authorization: Bearer <توکن با دسترسی actions:write>
-Body: {"ref":"main"}
-```
-
-این کار زمان‌بند GitHub را کامل دور می‌زند و پاسخ ربات تقریباً فوری می‌شود.
+کرون داخلی `scan.yml` به‌عنوان پشتیبان می‌ماند. اجرای دستی هم همیشه از تب Actions → scan → Run workflow ممکن است. ورک‌فلوی `bot` (شنیدن دکمه‌ها) هنوز فقط با کرون GitHub کار می‌کند.
 
