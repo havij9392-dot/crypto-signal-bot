@@ -1,5 +1,26 @@
 {
-  "open": [],
+  "open": [
+    {
+      "id": "MAGICUSDT@2026-12-28 08:00",
+      "symbol": "MAGICUSDT",
+      "side": -1,
+      "entry": 0.07058,
+      "stop_pct": 9.306116668097037,
+      "target_pct": 27.91835000429111,
+      "opened": "2026-12-28 08:00",
+      "opened_at": "2026-12-28 12:11",
+      "recipients": {
+        "6090974409": {
+          "message_id": 86,
+          "risk_usd": 97.98
+        },
+        "-1005868153512": {
+          "message_id": 16,
+          "risk_usd": null
+        }
+      }
+    }
+  ],
   "closed": [
     {
       "id": "LABUSDT@2026-11-05 20:00",
