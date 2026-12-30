@@ -1,26 +1,5 @@
 {
-  "open": [
-    {
-      "id": "MAGICUSDT@2026-12-28 08:00",
-      "symbol": "MAGICUSDT",
-      "side": -1,
-      "entry": 0.07058,
-      "stop_pct": 9.306116668097037,
-      "target_pct": 27.91835000429111,
-      "opened": "2026-12-28 08:00",
-      "opened_at": "2026-12-28 12:11",
-      "recipients": {
-        "6090974409": {
-          "message_id": 86,
-          "risk_usd": 97.98
-        },
-        "-1005868153512": {
-          "message_id": 16,
-          "risk_usd": null
-        }
-      }
-    }
-  ],
+  "open": [],
   "closed": [
     {
       "id": "LABUSDT@2026-11-05 20:00",
@@ -244,6 +223,31 @@
       "exit": 0.562975797599036,
       "closed": "2026-12-22 20:00",
       "closed_at": "2026-12-23 00:10",
+      "reason": "stop",
+      "r": -1.0
+    },
+    {
+      "id": "MAGICUSDT@2026-12-28 08:00",
+      "symbol": "MAGICUSDT",
+      "side": -1,
+      "entry": 0.07058,
+      "stop_pct": 9.306116668097037,
+      "target_pct": 27.91835000429111,
+      "opened": "2026-12-28 08:00",
+      "opened_at": "2026-12-28 12:11",
+      "recipients": {
+        "6090974409": {
+          "message_id": 86,
+          "risk_usd": 97.98
+        },
+        "-1005868153512": {
+          "message_id": 16,
+          "risk_usd": null
+        }
+      },
+      "exit": 0.0771482571443429,
+      "closed": "2026-12-30 08:00",
+      "closed_at": "2026-12-30 12:10",
       "reason": "stop",
       "r": -1.0
     }
