@@ -1,5 +1,26 @@
 {
-  "open": [],
+  "open": [
+    {
+      "id": "PEOPLEUSDT@2026-12-31 00:00",
+      "symbol": "PEOPLEUSDT",
+      "side": 1,
+      "entry": 0.00447,
+      "stop_pct": 5.392486340761509,
+      "target_pct": 16.177459022284523,
+      "opened": "2026-12-31 00:00",
+      "opened_at": "2026-12-31 04:11",
+      "recipients": {
+        "6090974409": {
+          "message_id": 88,
+          "risk_usd": 97.98
+        },
+        "-1005868153512": {
+          "message_id": 21,
+          "risk_usd": null
+        }
+      }
+    }
+  ],
   "closed": [
     {
       "id": "LABUSDT@2026-11-05 20:00",
